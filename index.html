@@ -22,6 +22,7 @@
         <div class="login-titlebar">LOGIN</div>
         <div class="login-body">
           <p id="login-banner">Welcome back, viewer.<br>Authenticate to enter the terminal.</p>
+          <p class="login-format-prompt">Portfolio preview: <button type="button" id="login-format-action">click format</button></p>
           <label class="login-field">
             <span class="login-label-text">LOGIN</span>
             <input id="login-user" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="LOGIN" />
@@ -41,15 +42,21 @@
   <div id="screen">
     <div id="menu-bar" aria-label="Menu">
       <button type="button" class="menu-item" data-menu="file">File</button>
-      <button type="button" class="menu-item" data-menu="format">Format</button>
+      <button type="button" class="menu-item" data-view="about">About</button>
+      <button type="button" class="menu-item" data-view="projects">Projects</button>
+      <button type="button" class="menu-item" data-view="open-source">Open Source</button>
+      <button type="button" class="menu-item" data-view="terminal">Terminal</button>
+      <button type="button" class="menu-item format-toggle" id="format-toggle" aria-pressed="false">FORMAT</button>
       <button type="button" class="menu-item" data-menu="blogs">Blogs</button>
       <button type="button" class="menu-item menu-help" data-menu="help">help</button>
     </div>
 
-    <!-- The CRT/terminal pane. All text of the OS is drawn on text-canvas and
-         sampled as a WebGL texture by crt-canvas. CRT effects apply only to
-         this pane, not the menu bar. -->
-    <div id="terminal-pane">
+    <main id="portfolio-view" aria-label="Portfolio">
+      <div id="portfolio-content"></div>
+    </main>
+
+    <!-- The CRT/terminal pane remains available as a first-class view. -->
+    <div id="terminal-pane" hidden aria-hidden="true">
       <canvas id="text-canvas"></canvas>
       <canvas id="crt-canvas"></canvas>
       <input id="hidden-input" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-label="Terminal input" />
@@ -58,6 +65,7 @@
 
   <script src="js/audio.js"></script>
   <script src="js/filesystem.js"></script>
+  <script src="js/portfolio.js"></script>
   <script src="js/effects.js"></script>
   <script src="js/terminal.js"></script>
   <script src="js/commands.js"></script>

@@ -1,0 +1,345 @@
+const PortfolioUI = (() => {
+  const projectNode = fsGetNode(["home", HOME_NAME, "projects"]);
+  const projectTech = {
+    Termanshi: ["HTML", "CSS", "JavaScript", "WebGL"],
+    mx3ro: ["Go", "Lipgloss", "Termenv"],
+    Port0000: ["Go", "TCP/IP", "RFCOMM"],
+  };
+  const artifacts = {
+    Termanshi: [
+      { src: "images/demo.png", label: "Terminal interaction" },
+      { src: "images/format.png", label: "Terminal diagnostics" },
+      { src: "images/login.png", label: "Login screen" },
+      { src: "images/cursordisplay.jpeg", label: "Terminal cursor" },
+      { src: "images/nano.png", label: "Terminal editor" },
+    ],
+  };
+  const projects = projectNode && projectNode.type === "dir"
+    ? Object.entries(projectNode.children).map(([name, node]) => ({
+      name,
+      description: (node.content || "").trim(),
+      repository: node.url,
+      technologies: projectTech[name] || [],
+      status: "Not specified",
+      artifacts: artifacts[name] || [],
+    }))
+    : [];
+
+  const root = document.documentElement;
+  const portfolio = document.getElementById("portfolio-view");
+  const terminal = document.getElementById("terminal-pane");
+  const content = document.getElementById("portfolio-content");
+  let currentView = "home";
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function externalLink(label, href, className = "text-link") {
+    if (!href) return null;
+    const link = element("a", className, label);
+    link.href = href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    return link;
+  }
+
+  function addTechList(parent, tech) {
+    const list = element("ul", "tech-list");
+    list.setAttribute("aria-label", "Technologies");
+    tech.forEach((name) => list.append(element("li", "tech-tag", name)));
+    if (!tech.length) list.append(element("li", "tech-tag", "Not listed"));
+    parent.append(list);
+  }
+
+  function windowTitle(label) {
+    return element("div", "window-titlebar", label);
+  }
+
+  function windowBody() {
+    return element("div", "window-body");
+  }
+
+  function projectCard(project) {
+    const card = element("article", "project-card content-window");
+    card.dataset.project = project.name;
+    const open = element("button", "project-open window-titlebar", project.name);
+    open.type = "button";
+    open.dataset.project = project.name;
+    open.setAttribute("aria-label", `Open ${project.name} details`);
+    card.append(open);
+    const body = windowBody();
+    body.append(element("p", "project-index", `PROJECT / ${String(projects.indexOf(project) + 1).padStart(2, "0")}`));
+    body.append(element("p", "project-summary", project.description || "No description provided."));
+    addTechList(body, project.technologies);
+    const footer = element("div", "project-card-footer");
+    footer.append(element("span", "project-status", `STATUS / ${project.status}`));
+    const repo = externalLink("Repository ↗", project.repository, "text-link repo-link");
+    if (repo) footer.append(repo);
+    body.append(footer);
+    card.append(body);
+    return card;
+  }
+
+  function projectGrid() {
+    const grid = element("div", "project-grid");
+    projects.forEach((project) => grid.append(projectCard(project)));
+    if (!projects.length) grid.append(element("p", "empty-state", "No projects are listed in the portfolio filesystem."));
+    return grid;
+  }
+
+  function sectionHeader(kicker, title, description) {
+    const header = element("header", "section-heading");
+    header.append(element("p", "section-kicker", kicker), element("h1", "", title));
+    if (description) header.append(element("p", "section-description", description));
+    return header;
+  }
+
+  function renderHome() {
+    const section = element("section", "portfolio-section home-section");
+    const welcome = element("section", "content-window welcome-strip");
+    welcome.append(windowTitle("WELCOME / PORTFOLIO"));
+    const intro = windowBody();
+    const about = fsGetNode(["home", HOME_NAME, "about.txt"]);
+    intro.append(
+      element("p", "section-kicker", "TERManshi / PORTFOLIO"),
+      element("h1", "home-title", "Priyanshi Roy"),
+      element("p", "welcome-copy", (about && about.content.split("\n")[0]) || "Software and hardware projects."),
+    );
+    const prompt = element("p", "format-prompt");
+    prompt.append(document.createTextNode("A little phosphor, when you want it: "));
+    const formatLink = element("button", "inline-command", "click format");
+    formatLink.type = "button";
+    formatLink.addEventListener("click", () => setFormatMode(true));
+    prompt.append(formatLink);
+    intro.append(prompt);
+    welcome.append(intro);
+    section.append(welcome);
+
+    const projectsSection = element("section", "content-block");
+    projectsSection.append(sectionHeader("01 / BUILT", "Projects", "A few things from the home directory."), projectGrid());
+    section.append(projectsSection);
+
+    const openSource = element("section", "content-block open-source-preview");
+    openSource.append(sectionHeader("02 / SHARED", "Open Source Contributions", ""));
+    const empty = element("article", "contribution-empty content-window");
+    empty.append(windowTitle("OPEN SOURCE / CONTRIBUTIONS"));
+    const emptyBody = windowBody();
+    emptyBody.append(element("p", "empty-state", "No verified PR or issue contributions are listed yet."));
+    empty.append(emptyBody);
+    openSource.append(empty);
+    section.append(openSource);
+    return section;
+  }
+
+  function renderAbout() {
+    const section = element("section", "portfolio-section");
+    section.append(sectionHeader("PROFILE / 01", "About", "A little context from the portfolio filesystem."));
+    const about = fsGetNode(["home", HOME_NAME, "about.txt"]);
+    const profileWindow = element("article", "content-window");
+    profileWindow.append(windowTitle("ABOUT.TXT"));
+    const profileBody = windowBody();
+    profileBody.append(element("pre", "about-copy", (about && about.content || "No about information is listed.").trim()));
+    profileWindow.append(profileBody);
+    section.append(profileWindow);
+    const skills = fsGetNode(["home", HOME_NAME, "skills.txt"]);
+    if (skills) {
+      const skillsBlock = element("section", "content-block skills-block");
+      const skillsWindow = element("article", "content-window");
+      skillsWindow.append(windowTitle("SKILLS.TXT"));
+      const skillsBody = windowBody();
+      skillsBody.append(element("pre", "about-copy", skills.content.trim()));
+      skillsWindow.append(skillsBody);
+      skillsBlock.append(sectionHeader("TOOLKIT", "Skills", ""), skillsWindow);
+      section.append(skillsBlock);
+    }
+    const contact = fsGetNode(["home", HOME_NAME, "contact.txt"]);
+    if (contact) {
+      const contactBlock = element("section", "content-block contact-block");
+      const contactWindow = element("article", "content-window");
+      contactWindow.append(windowTitle("CONTACT.TXT"));
+      const contactBody = windowBody();
+      contactBody.append(element("pre", "about-copy", contact.content.trim()));
+      contactWindow.append(contactBody);
+      contactBlock.append(sectionHeader("SIGNAL", "Contact", ""), contactWindow);
+      section.append(contactBlock);
+    }
+    return section;
+  }
+
+  function renderProjects() {
+    const section = element("section", "portfolio-section");
+    section.append(sectionHeader("INDEX / 01", "Projects", "Open a project to inspect its notes and available artifacts."), projectGrid());
+    return section;
+  }
+
+  function renderOpenSource() {
+    const section = element("section", "portfolio-section");
+    section.append(sectionHeader("INDEX / 02", "Open Source Contributions", "Verified repository and PR or issue records."));
+    const empty = element("article", "contribution-empty content-window");
+    empty.append(windowTitle("OPEN SOURCE / CONTRIBUTIONS"));
+    const emptyBody = windowBody();
+    emptyBody.append(element("span", "empty-mark", "//"), element("h2", "", "No contributions listed"), element("p", "", "There are no verified contribution records in the current portfolio data."));
+    empty.append(emptyBody);
+    section.append(empty);
+    return section;
+  }
+
+  function renderDetail(name) {
+    const project = projects.find((entry) => entry.name === name);
+    if (!project) return renderProjects();
+    const section = element("section", "portfolio-section project-detail");
+    const back = element("button", "back-button", "← Projects");
+    back.type = "button";
+    back.dataset.view = "projects";
+    section.append(back);
+    const detailWindow = element("article", "content-window detail-window");
+    detailWindow.append(windowTitle(`PROJECT / ${project.name}`));
+    const detailBody = windowBody();
+    detailBody.append(sectionHeader("DETAIL VIEW", project.name, project.description));
+
+    const facts = element("div", "detail-facts");
+    facts.append(element("span", "project-status", `STATUS / ${project.status}`));
+    addTechList(facts, project.technologies);
+    const repo = externalLink("Open repository ↗", project.repository, "text-link repo-link");
+    if (repo) facts.append(repo);
+    detailBody.append(facts);
+
+    const notes = element("section", "detail-notes content-window");
+    notes.append(windowTitle("IMPLEMENTATION NOTES"));
+    const notesBody = windowBody();
+    notesBody.append(element("h2", "detail-subheading", "Description"), element("p", "project-description", project.description || "No description provided."));
+    notesBody.append(element("h2", "detail-subheading", "Architecture & technical decisions"));
+    notesBody.append(element("p", "empty-state", "No architecture diagram or technical decision notes are included in the current project data."));
+    notes.append(notesBody);
+
+    const gallery = element("section", "artifact-section content-window");
+    gallery.append(windowTitle("PROJECT FILES / ARTIFACTS"));
+    const galleryBody = windowBody();
+    galleryBody.append(element("p", "empty-state", "Screenshots and technical artifacts supplied with this repository."));
+    if (!project.artifacts.length) {
+      galleryBody.append(element("p", "empty-state", "No project screenshots, hardware photographs, or architecture diagrams are currently supplied."));
+    } else {
+      const browser = element("div", "artifact-browser");
+      const rail = element("div", "artifact-rail");
+      rail.setAttribute("aria-label", "Project artifact previews");
+      const preview = element("figure", "artifact-preview");
+      const image = document.createElement("img");
+      image.className = "artifact-image";
+      image.alt = "";
+      const caption = element("figcaption", "artifact-caption");
+      const previewTitle = windowTitle("PREVIEW / SELECTED ARTIFACT");
+      project.artifacts.forEach((artifact, index) => {
+        const button = element("button", "artifact-thumb");
+        button.type = "button";
+        button.dataset.artifact = String(index);
+        button.setAttribute("aria-label", `Preview ${artifact.label}`);
+        const thumb = document.createElement("img");
+        thumb.src = artifact.src;
+        thumb.alt = "";
+        thumb.loading = "lazy";
+        button.append(thumb, element("span", "", artifact.label));
+        rail.append(button);
+      });
+      preview.append(previewTitle, image, caption);
+      browser.append(rail, preview);
+      galleryBody.append(browser);
+      selectArtifact(browser, project, 0);
+    }
+    gallery.append(galleryBody);
+    detailWindow.append(detailBody);
+    section.append(detailWindow, notes, gallery);
+    return section;
+  }
+
+  function selectArtifact(browser, project, index) {
+    const artifact = project.artifacts[index];
+    if (!artifact) return;
+    const preview = browser.querySelector(".artifact-image");
+    const caption = browser.querySelector(".artifact-caption");
+    preview.src = artifact.src;
+    preview.alt = `${project.name}: ${artifact.label}`;
+    caption.textContent = artifact.label;
+    browser.querySelectorAll(".artifact-thumb").forEach((button, buttonIndex) => {
+      const selected = buttonIndex === index;
+      button.classList.toggle("selected", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
+  }
+
+  function show(view = "home", options = {}) {
+    if (!portfolio || !terminal || !content) return;
+    currentView = view;
+    const isTerminal = view === "terminal";
+    portfolio.hidden = isTerminal;
+    terminal.hidden = !isTerminal;
+    terminal.setAttribute("aria-hidden", String(!isTerminal));
+    if (isTerminal) {
+      if (window.Terminal && Terminal.resize) Terminal.resize();
+      if (options.focus !== false && window.Terminal) Terminal.focusInput();
+    } else {
+      const section = view === "about" ? renderAbout()
+        : view === "projects" ? renderProjects()
+          : view === "open-source" ? renderOpenSource()
+            : view.startsWith("project:") ? renderDetail(view.slice(8))
+              : renderHome();
+      content.replaceChildren(section);
+    }
+    document.querySelectorAll("[data-view]").forEach((button) => {
+      if (button.closest("#menu-bar")) {
+        const active = button.dataset.view === (view.startsWith("project:") ? "projects" : view);
+        button.setAttribute("aria-current", active ? "page" : "false");
+      }
+    });
+    if (!options.keepScroll) portfolio.scrollTop = 0;
+    return currentView;
+  }
+
+  function setFormatMode(enabled) {
+    const active = Boolean(enabled);
+    root.classList.toggle("crt-format", active);
+    const button = document.getElementById("format-toggle");
+    if (button) {
+      button.setAttribute("aria-pressed", String(active));
+      button.setAttribute("aria-label", active ? "Disable CRT format" : "Enable CRT format");
+    }
+    return active;
+  }
+
+  function toggleFormat() {
+    return setFormatMode(!root.classList.contains("crt-format"));
+  }
+
+  function init() {
+    document.addEventListener("click", (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const nav = target && target.closest("[data-view]");
+      if (nav) {
+        show(nav.dataset.view);
+        return;
+      }
+      if (target && target.closest("a")) return;
+      const projectButton = target && target.closest("[data-project]");
+      if (projectButton) {
+        show(`project:${projectButton.dataset.project}`);
+        return;
+      }
+      const artifactButton = target && target.closest("[data-artifact]");
+      if (artifactButton) {
+        const projectName = artifactButton.closest(".project-detail")?.querySelector("h1")?.textContent;
+        const project = projects.find((entry) => entry.name === projectName);
+        if (project) selectArtifact(artifactButton.closest(".artifact-browser"), project, Number(artifactButton.dataset.artifact));
+      }
+    });
+    const formatButton = document.getElementById("format-toggle");
+    formatButton?.addEventListener("click", toggleFormat);
+    document.getElementById("login-format-action")?.addEventListener("click", () => setFormatMode(true));
+    setFormatMode(false);
+    show("home", { focus: false });
+  }
+
+  return { init, show, setFormatMode, toggleFormat, getCurrentView: () => currentView };
+})();
