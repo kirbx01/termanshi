@@ -25,6 +25,14 @@ const Shell = (() => {
 `Available commands:
 
   help              show this help
+  home              show the portfolio overview
+  about             show profile and skills
+  projects          browse project cards
+  project <name>    open a project detail view
+  opensource        show open-source contributions
+  terminal          open the terminal view
+  click format      enable CRT presentation mode
+  unformat          disable CRT presentation mode
   clear             clear the screen
   pwd               print working directory
   cd [dir]          change directory
@@ -77,6 +85,43 @@ const Shell = (() => {
   }
 //commands individually 
   function cmd_help() { Terminal.print(HELP_TEXT); }
+
+  function cmd_navigate(view, label) {
+    PortfolioUI.show(view, { focus: false });
+    Terminal.print(`Opening ${label}.`);
+  }
+
+  function cmd_project(args) {
+    const requested = args.join(" ").toLowerCase();
+    const projectNode = fsGetNode(["home", defaultHome, "projects"]);
+    const name = projectNode && Object.keys(projectNode.children).find((projectName) => projectName.toLowerCase() === requested);
+    if (!name) {
+      Terminal.print(args.length ? `project: '${args.join(" ")}' not found` : "usage: project <name>");
+      if (projectNode) Terminal.print(`Available: ${Object.keys(projectNode.children).join(", ")}`);
+      return;
+    }
+    PortfolioUI.show(`project:${name}`, { focus: false });
+    Terminal.print(`Opening project: ${name}`);
+  }
+
+  function cmd_click(args) {
+    if (args[0] && args[0].toLowerCase() === "format") {
+      PortfolioUI.setFormatMode(true);
+      Terminal.print("CRT format enabled.");
+      return;
+    }
+    Terminal.print("usage: click format");
+  }
+
+  function cmd_format() {
+    const enabled = PortfolioUI.toggleFormat();
+    Terminal.print(`CRT format ${enabled ? "enabled" : "disabled"}.`);
+  }
+
+  function cmd_unformat() {
+    PortfolioUI.setFormatMode(false);
+    Terminal.print("CRT format disabled.");
+  }
 
   function cmd_pwd() { Terminal.print(fsPathString(cwd)); }
 
@@ -645,6 +690,15 @@ const Shell = (() => {
   // registry of every valid command - also drives autocomplete
   const COMMANDS = {
     help: () => cmd_help(),
+    home: () => cmd_navigate("home", "portfolio overview"),
+    about: () => cmd_navigate("about", "about"),
+    projects: () => cmd_navigate("projects", "projects"),
+    project: cmd_project,
+    opensource: () => cmd_navigate("open-source", "open-source contributions"),
+    terminal: () => cmd_navigate("terminal", "terminal"),
+    click: cmd_click,
+    format: () => cmd_format(),
+    unformat: () => cmd_unformat(),
     clear: () => Terminal.clear(),
     pwd: () => cmd_pwd(),
     cd: cmd_cd,
