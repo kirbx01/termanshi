@@ -105,6 +105,27 @@ const PortfolioUI = (() => {
     return link;
   }
 
+  function appendLinkedText(parent, value) {
+    const text = String(value || "");
+    const matcher = /https?:\/\/[^\s]+|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/g;
+    let cursor = 0;
+    for (const match of text.matchAll(matcher)) {
+      const start = match.index;
+      let candidate = match[0];
+      let trailing = "";
+      while (/[.,;!?)\]}]$/.test(candidate)) {
+        trailing = candidate.slice(-1) + trailing;
+        candidate = candidate.slice(0, -1);
+      }
+      if (start > cursor) parent.append(document.createTextNode(text.slice(cursor, start)));
+      const href = candidate.includes("@") && !candidate.startsWith("http") ? `mailto:${candidate}` : candidate;
+      parent.append(externalLink(candidate, href, "text-link"));
+      if (trailing) parent.append(document.createTextNode(trailing));
+      cursor = start + match[0].length;
+    }
+    if (cursor < text.length) parent.append(document.createTextNode(text.slice(cursor)));
+  }
+
   function addTechList(parent, tech) {
     const list = element("ul", "tech-list");
     list.setAttribute("aria-label", "Technologies");
