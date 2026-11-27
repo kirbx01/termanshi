@@ -121,7 +121,6 @@ function initLogin() {
 
 const MENU_COMMANDS = {
   file: "ls",
-  format: "start",
   blogs: "blogs",
   help: "help",
 };
@@ -135,10 +134,11 @@ function initMenuBar() {
       const menu = button.dataset.menu;
       const cmd = MENU_COMMANDS[menu];
       if (cmd) {
+        PortfolioUI.show("terminal", { focus: false });
         Terminal.clear();
         Terminal.runCommand(cmd);
       } else {
-        Terminal.focusInput();
+        if (button.dataset.view === "terminal") PortfolioUI.show("terminal");
       }
     });
   });
@@ -219,6 +219,7 @@ async function waitForLogin() {
 async function main() {
   const loginEl = document.getElementById("login-screen");
   const menuBar = document.getElementById("menu-bar");
+  PortfolioUI.init();
   await Terminal.init();
   await runGrubSequence();
   await runBootSequence();
@@ -231,6 +232,7 @@ async function main() {
   await waitForLogin();
   hideLoginScreen();
   if (menuBar) menuBar.classList.add("visible");
+  PortfolioUI.show("home", { focus: false });
   while (true) {
     await runLogin();
     await runShellLoop();
