@@ -219,7 +219,9 @@ const PortfolioUI = (() => {
     const profileWindow = element("article", "content-window");
     profileWindow.append(windowTitle("ABOUT.TXT"));
     const profileBody = windowBody();
-    profileBody.append(element("pre", "about-copy", (about && about.content || "No about information is listed.").trim()));
+    const aboutText = element("pre", "about-copy");
+    appendLinkedText(aboutText, (about && about.content || "No about information is listed.").trim());
+    profileBody.append(aboutText);
     profileWindow.append(profileBody);
     section.append(profileWindow);
     const skills = fsGetNode(["home", HOME_NAME, "skills.txt"]);
@@ -239,7 +241,12 @@ const PortfolioUI = (() => {
       const contactWindow = element("article", "content-window");
       contactWindow.append(windowTitle("CONTACT.TXT"));
       const contactBody = windowBody();
-      contactBody.append(element("pre", "about-copy", contact.content.trim()));
+      const contactText = element("pre", "about-copy");
+      appendLinkedText(contactText, contact.content.trim());
+      contactBody.append(contactText);
+      const resume = externalLink("Resume PDF ↗", "js/assets/resume109.pdf", "text-link resume-link");
+      resume.setAttribute("aria-label", "Open resume PDF in a new tab");
+      contactBody.append(resume);
       contactWindow.append(contactBody);
       contactBlock.append(sectionHeader("SIGNAL", "Contact", ""), contactWindow);
       section.append(contactBlock);
