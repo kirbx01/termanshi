@@ -67,6 +67,20 @@ const PortfolioUI = (() => {
       technologies: ["Go", "CLI", "Catalog filtering", "Table output"],
       details: "The --examples flag selects example apps, while --all/-a includes both user and example apps. Live status is handled by the separate app ps command from PR #612.",
     },
+    {
+      organization: "KanaDojo",
+      repository: "kana-dojo",
+      repositoryUrl: "https://github.com/lingdojo/kana-dojo",
+      title: "content: add new grammar point",
+      number: 30410,
+      url: "https://github.com/lingdojo/kana-dojo/pull/30410",
+      related: [{ label: "Issue #30403", url: "https://github.com/lingdojo/kana-dojo/issues/30403" }],
+      date: "2026-09-14",
+      status: "Merged",
+      summary: "Added the Japanese volitional grammar point 〜おう/〜よう to the community grammar content, explaining its use for “let’s” and “I will.”",
+      technologies: ["Japanese grammar", "JSON content"],
+      details: "The PR description identifies this as a content-only update in community/content/japanese-grammar.json. GitHub reports it merged on September 14, 2026.",
+    },
   ];
 
   const root = document.documentElement;
