@@ -309,8 +309,8 @@ const PortfolioUI = (() => {
     const project = projects.find((entry) => entry.name === name);
     if (!project) return renderProjects();
     const section = element("section", "portfolio-section project-detail");
-    const back = element("button", "back-button", "← Projects");
-    back.type = "button";
+    const back = element("a", "back-button", "← Projects");
+    back.href = "#projects";
     back.dataset.view = "projects";
     section.append(back);
     const detailWindow = element("article", "content-window detail-window");
@@ -435,7 +435,14 @@ const PortfolioUI = (() => {
       const target = event.target instanceof Element ? event.target : null;
       const nav = target && target.closest("[data-view]");
       if (nav) {
+        event.preventDefault();
         show(nav.dataset.view);
+        return;
+      }
+      const projectLink = target && target.closest("a[data-project]");
+      if (projectLink) {
+        event.preventDefault();
+        show(`project:${projectLink.dataset.project}`);
         return;
       }
       if (target && target.closest("a")) return;
