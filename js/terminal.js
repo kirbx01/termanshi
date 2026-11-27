@@ -1274,8 +1274,13 @@ const Terminal = (() => {
     CRT.init(canvas);
   }
 
+  function resizeTerminal() {
+    resize();
+    CRT.resize();
+  }
+
   return {
-    init, print, printRich, printColumns, clear, sleep,
+    init, resize: resizeTerminal, print, printRich, printColumns, clear, sleep,
     printMarkdown,
     typeLine, typeLines, readLine, nanoEdit,
     printClickable, runCommand,
