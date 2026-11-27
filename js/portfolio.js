@@ -262,13 +262,46 @@ const PortfolioUI = (() => {
 
   function renderOpenSource() {
     const section = element("section", "portfolio-section");
-    section.append(sectionHeader("INDEX / 02", "Open Source Contributions", "Verified repository and PR or issue records."));
-    const empty = element("article", "contribution-empty content-window");
-    empty.append(windowTitle("OPEN SOURCE / CONTRIBUTIONS"));
-    const emptyBody = windowBody();
-    emptyBody.append(element("span", "empty-mark", "//"), element("h2", "", "No contributions listed"), element("p", "", "There are no verified contribution records in the current portfolio data."));
-    empty.append(emptyBody);
-    section.append(empty);
+    section.append(sectionHeader("ACTIVITY / VERIFIED", "Open Source Contributions", "Chronological pull requests and linked issues."));
+    const timeline = element("ol", "contribution-timeline");
+    contributions.forEach((contribution) => {
+      const entry = element("li", "timeline-entry");
+      const card = element("article", "contribution-card content-window");
+      card.append(windowTitle(`${contribution.organization} / ${contribution.repository}`));
+      const body = windowBody();
+      const meta = element("div", "contribution-meta");
+      const date = element("time", "contribution-date", new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${contribution.date}T12:00:00Z`)));
+      date.dateTime = contribution.date;
+      meta.append(date);
+      meta.append(element("span", `contribution-status status-${contribution.status.toLowerCase()}`, contribution.status));
+      body.append(meta);
+
+      const title = element("h2", "contribution-title");
+      title.append(externalLink(contribution.title, contribution.url, "text-link contribution-pr"));
+      body.append(title);
+      const repoRow = element("p", "contribution-repository");
+      repoRow.append(document.createTextNode("Repository / "), externalLink(`${contribution.organization}/${contribution.repository}`, contribution.repositoryUrl));
+      body.append(repoRow, element("p", "contribution-summary", contribution.summary));
+      addTechList(body, contribution.technologies);
+
+      const related = element("p", "contribution-related");
+      related.append(externalLink(`PR #${contribution.number}`, contribution.url, "text-link pr-number"));
+      contribution.related.forEach((item) => {
+        related.append(document.createTextNode(" · "), externalLink(item.label, item.url, "text-link"));
+      });
+      body.append(related);
+
+      const details = document.createElement("details");
+      details.className = "contribution-details";
+      const summary = document.createElement("summary");
+      summary.textContent = "Technical details";
+      details.append(summary, element("p", "", contribution.details));
+      body.append(details);
+      card.append(body);
+      entry.append(card);
+      timeline.append(entry);
+    });
+    section.append(timeline);
     return section;
   }
 
