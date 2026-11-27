@@ -24,6 +24,22 @@ const PortfolioUI = (() => {
       artifacts: artifacts[name] || [],
     }))
     : [];
+  const contributions = [
+    {
+      organization: "Layer5",
+      repository: "layer5",
+      repositoryUrl: "https://github.com/layer5io/layer5",
+      title: "docs: added BBChart component documentation #7983",
+      number: 7988,
+      url: "https://github.com/layer5io/layer5/pull/7988",
+      related: [{ label: "Issue #7983", url: "https://github.com/layer5io/layer5/issues/7983" }],
+      date: "2026-08-21",
+      status: "Open",
+      summary: "Added BBChart to the centralized Sistent component documentation, with overview, usage guidance, and examples for line, bar, area, gauge, and donut charts.",
+      technologies: ["Sistent", "MDX", "BBChart", "ThemeWrapper", "CodeBlock"],
+      details: "Documentation is under src/collections/sistent/components/bb-chart/. The PR is still open; the linked issue is #7983.",
+    },
+  ];
 
   const root = document.documentElement;
   const portfolio = document.getElementById("portfolio-view");
