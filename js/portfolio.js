@@ -204,12 +204,10 @@ const PortfolioUI = (() => {
 
     const openSource = element("section", "content-block open-source-preview");
     openSource.append(sectionHeader("02 / SHARED", "Open Source Contributions", ""));
-    const empty = element("article", "contribution-empty content-window");
-    empty.append(windowTitle("OPEN SOURCE / CONTRIBUTIONS"));
-    const emptyBody = windowBody();
-    emptyBody.append(element("p", "empty-state", "No verified PR or issue contributions are listed yet."));
-    empty.append(emptyBody);
-    openSource.append(empty);
+    const contributionsLink = element("a", "inline-command", `Open contribution timeline (${contributions.length})`);
+    contributionsLink.href = "#open-source";
+    contributionsLink.dataset.view = "open-source";
+    openSource.append(contributionsLink);
     section.append(openSource);
     return section;
   }
