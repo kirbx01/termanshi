@@ -145,8 +145,8 @@ const PortfolioUI = (() => {
   function projectCard(project) {
     const card = element("article", "project-card content-window");
     card.dataset.project = project.name;
-    const open = element("button", "project-open window-titlebar", project.name);
-    open.type = "button";
+    const open = element("a", "project-open window-titlebar", project.name);
+    open.href = `#project/${encodeURIComponent(project.name)}`;
     open.dataset.project = project.name;
     open.setAttribute("aria-label", `Open ${project.name} details`);
     card.append(open);
