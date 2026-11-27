@@ -104,6 +104,8 @@ html, body {
 }
 
 .menu-item {
+  display: inline-flex;
+  align-items: center;
   appearance: none;
   -webkit-appearance: none;
   background: transparent;
@@ -114,6 +116,7 @@ html, body {
   letter-spacing: inherit;
   min-height: 36px;
   padding: 0 12px;
+  text-decoration: none;
   cursor: url("../js/assets/cat01.png") 16 16, pointer;
 }
 
