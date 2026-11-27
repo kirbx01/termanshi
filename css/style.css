@@ -679,6 +679,17 @@ html.crt-format #portfolio-view :where(h1, h2, p, a, span, pre, li, button) {
   content: " ]";
 }
 
+.contribution-status.status-open {
+  border: 1px dashed #ffaa00;
+  padding: 2px 6px;
+}
+
+.contribution-status.status-merged {
+  background: #ffaa00;
+  color: #0a0a0a;
+  padding: 2px 6px;
+}
+
 .contribution-title {
   margin: 0;
   font-family: var(--term-header);
