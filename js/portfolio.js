@@ -39,6 +39,20 @@ const PortfolioUI = (() => {
       technologies: ["Sistent", "MDX", "BBChart", "ThemeWrapper", "CodeBlock"],
       details: "Documentation is under src/collections/sistent/components/bb-chart/. The PR is still open; the linked issue is #7983.",
     },
+    {
+      organization: "Arduino",
+      repository: "arduino-app-cli",
+      repositoryUrl: "https://github.com/arduino/arduino-app-cli",
+      title: "feat(cli): add 'app ps' command to show live app status",
+      number: 612,
+      url: "https://github.com/arduino/arduino-app-cli/pull/612",
+      related: [{ label: "Issue #586", url: "https://github.com/arduino/arduino-app-cli/issues/586" }],
+      date: "2026-08-31",
+      status: "Merged",
+      summary: "Added app ps to list initialized apps by live status, with a default status filter and --all/-a support for stopped apps; output is tabular.",
+      technologies: ["Go", "CLI", "Status filtering", "Tabular output"],
+      details: "The default view includes starting, running, stopping, and failed apps. --all/-a also includes stopped apps; uninitialized apps stay excluded.",
+    },
   ];
 
   const root = document.documentElement;
