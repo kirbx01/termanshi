@@ -53,6 +53,20 @@ const PortfolioUI = (() => {
       technologies: ["Go", "CLI", "Status filtering", "Tabular output"],
       details: "The default view includes starting, running, stopping, and failed apps. --all/-a also includes stopped apps; uninitialized apps stay excluded.",
     },
+    {
+      organization: "Arduino",
+      repository: "arduino-app-cli",
+      repositoryUrl: "https://github.com/arduino/arduino-app-cli",
+      title: "Refactor(cli): make 'app list' a pure catalog view",
+      number: 613,
+      url: "https://github.com/arduino/arduino-app-cli/pull/613",
+      related: [{ label: "Issue #586", url: "https://github.com/arduino/arduino-app-cli/issues/586" }],
+      date: "2026-09-01",
+      status: "Merged",
+      summary: "Separated catalog browsing from live status: app list now shows user apps, examples, or both, and uses a DESCRIPTION column instead of ICON, STATUS, and EXAMPLE.",
+      technologies: ["Go", "CLI", "Catalog filtering", "Table output"],
+      details: "The --examples flag selects example apps, while --all/-a includes both user and example apps. Live status is handled by the separate app ps command from PR #612.",
+    },
   ];
 
   const root = document.documentElement;
