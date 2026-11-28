@@ -4,6 +4,12 @@ const PortfolioUI = (() => {
     Termanshi: ["HTML", "CSS", "JavaScript", "WebGL"],
     mx3ro: ["Go", "Lipgloss", "Termenv"],
     Port0000: ["Go", "TCP/IP", "RFCOMM"],
+    SELENE: ["ESP32", "C/C++", "Embedded DSP", "Bare-metal firmware"],
+    SIMx1: ["C++17", "Digital logic", "CMake", "GoogleTest"],
+    SPIDY: ["Go", "Concurrency", "HTTP", "Networking"],
+    "Janta AI / Legal RAG": ["Python", "InLegalBERT", "FAISS", "LangChain"],
+    "IGDTUW 3D Map": ["Blender", "Three.js", "WebGL", "3D asset pipeline"],
+    "FinFET SEM Drift Localization": ["PyTorch", "Computer vision", "Synthetic SEM", "Localization"],
   };
   const artifacts = {
     Termanshi: [
@@ -192,6 +198,7 @@ const PortfolioUI = (() => {
     prompt.append(document.createTextNode("A little phosphor, when you want it: "));
     const formatLink = element("button", "inline-command", "click format");
     formatLink.type = "button";
+    formatLink.title = "Add phosphor to the screen.";
     formatLink.addEventListener("click", () => setFormatMode(true));
     prompt.append(formatLink);
     intro.append(prompt);
@@ -214,7 +221,15 @@ const PortfolioUI = (() => {
 
   function renderAbout() {
     const section = element("section", "portfolio-section");
-    section.append(sectionHeader("PROFILE / 01", "About", "A little context from the portfolio filesystem."));
+    const headingRow = element("div", "about-heading-row");
+    headingRow.append(sectionHeader("PROFILE / 01", "About", "A little context from the portfolio filesystem."));
+    const resume = externalLink("Download resume ↓", "js/assets/finalbigcv.pdf", "text-link resume-link");
+    resume.setAttribute("aria-label", "Download resume PDF");
+    resume.setAttribute("download", "finalbigcv.pdf");
+    resume.target = "_self";
+    resume.title = "Download the PDF version of my resume.";
+    headingRow.append(resume);
+    section.append(headingRow);
     const about = fsGetNode(["home", HOME_NAME, "about.txt"]);
     const profileWindow = element("article", "content-window");
     profileWindow.append(windowTitle("ABOUT.TXT"));
@@ -244,9 +259,6 @@ const PortfolioUI = (() => {
       const contactText = element("pre", "about-copy");
       appendLinkedText(contactText, contact.content.trim());
       contactBody.append(contactText);
-      const resume = externalLink("Resume PDF ↗", "js/assets/finalbigcv.pdf", "text-link resume-link");
-      resume.setAttribute("aria-label", "Open resume PDF in a new tab");
-      contactBody.append(resume);
       contactWindow.append(contactBody);
       contactBlock.append(sectionHeader("SIGNAL", "Contact", ""), contactWindow);
       section.append(contactBlock);
@@ -255,7 +267,7 @@ const PortfolioUI = (() => {
   }
 
   function renderProjects() {
-    const section = element("section", "portfolio-section");
+    const section = element("section", "portfolio-section projects-section");
     section.append(sectionHeader("INDEX / 01", "Projects", "Open a project to inspect its notes and available artifacts."), projectGrid());
     return section;
   }

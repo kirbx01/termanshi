@@ -53,12 +53,30 @@ curl Termanshi  ->  opens the GitHub repository`,
 
         Port0000: file(
 `Port0000
-A terminal chat app made through go where you can message others through the TCP/IP also uses rfcomm for bluetooth.
+      A terminal communication system in Go using TCP/IP sockets, with Bluetooth RFCOMM as an alternate transport. Includes connection lifecycle handling and Linux networking-based debugging.
 
 Resources
 
 curl Port0000  ->  opens the GitHub repository`,
           "https://github.com/kirbx01/Port0000"),
+
+        SELENE: file(
+      `An ESP32 edge-sensing system using a spatially distributed sensor array for time-correlated event detection and localization. The on-device signal-processing pipeline covers baseline correction, filtering, RMS/envelope extraction, event segmentation, cross-correlation, and feature extraction.`),
+
+        SIMx1: file(
+      `A modular event-driven gate-level digital circuit simulator in C++17. Composable AND, OR, XOR, and NOT gates connect through signal-carrying wires; a 4-bit ripple-carry adder is built from primitives and exhaustively verified across all 256 input combinations with GoogleTest.`),
+
+        SPIDY: file(
+      `A concurrent Go web crawler using goroutines, channels, mutexes, and semaphore-based concurrency control. Includes URL normalization, a mutex-protected visited set, traversal limits, request timeouts, HTTP error handling, and a configurable User-Agent.`),
+
+        "Janta AI / Legal RAG": file(
+      `A retrieval-augmented generation pipeline for semantic search over 10K+ Indian court judgments. Fine-tuned InLegalBERT on legal question-answer pairs using contrastive learning, improving Recall@10 by 12%, then combined dense retrieval, ranking, prompt construction, and answer generation.`),
+
+        "IGDTUW 3D Map": file(
+`Led an 8-member team in reconstructing the IGDTUW campus as an interactive 3D environment from architectural blueprints. Built a modular asset pipeline and coordinated modeling, integration, review, and optimization for a navigable campus visualization.`),
+
+        "FinFET SEM Drift Localization": file(
+      `A synthetic semiconductor-imaging pipeline for FinFET scanning-electron-microscope drift localization. Generates controlled image perturbations and uses correlation-based localization with a PyTorch model for spatial drift estimation.`),
       }),
       
 //graphics

@@ -217,10 +217,13 @@ async function waitForLogin() {
 }
 
 async function main() {
+  const screen = document.getElementById("screen");
   const loginEl = document.getElementById("login-screen");
   const menuBar = document.getElementById("menu-bar");
   PortfolioUI.init();
   await Terminal.init();
+  if (screen) screen.classList.remove("boot-pending");
+  PortfolioUI.show("terminal", { focus: false });
   await runGrubSequence();
   await runBootSequence();
   if (loginEl) loginEl.classList.add("login-visible");

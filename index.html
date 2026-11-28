@@ -22,7 +22,7 @@
         <div class="login-titlebar">LOGIN</div>
         <div class="login-body">
           <p id="login-banner">Welcome back, viewer.<br>Authenticate to enter the terminal.</p>
-          <p class="login-format-prompt">Portfolio preview: <button type="button" id="login-format-action">click format</button></p>
+          <p class="login-format-prompt">Portfolio preview: <button type="button" id="login-format-action" title="Add phosphor to the screen.">click format</button></p>
           <label class="login-field">
             <span class="login-label-text">LOGIN</span>
             <input id="login-user" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="LOGIN" />
@@ -39,16 +39,16 @@
   </div>
 
   <!-- Screen 2: terminal shell with a thin top menu bar over the CRT pane. -->
-  <div id="screen">
+  <div id="screen" class="boot-pending">
     <div id="menu-bar" aria-label="Menu">
-      <button type="button" class="menu-item" data-menu="file">File</button>
-      <a class="menu-item" href="#about" data-view="about">About</a>
-      <a class="menu-item" href="#projects" data-view="projects">Projects</a>
-      <a class="menu-item" href="#open-source" data-view="open-source">Open Source</a>
-      <a class="menu-item" href="#terminal" data-view="terminal">Terminal</a>
-      <button type="button" class="menu-item format-toggle" id="format-toggle" aria-pressed="false">FORMAT</button>
-      <button type="button" class="menu-item" data-menu="blogs">Blogs</button>
-      <button type="button" class="menu-item menu-help" data-menu="help">help</button>
+      <button type="button" class="menu-item" data-menu="file" title="Oh, you wanna CLI? Try ls in the terminal.">File</button>
+      <a class="menu-item" href="#about" data-view="about" title="A little about the person behind the prompt.">About</a>
+      <a class="menu-item" href="#projects" data-view="projects" title="Things built between boot cycles.">Projects</a>
+      <a class="menu-item" href="#open-source" data-view="open-source" title="Upstream contributions and fixes.">Open Source</a>
+      <a class="menu-item" href="#terminal" data-view="terminal" title="Drop into the CLI.">Terminal</a>
+      <button type="button" class="menu-item format-toggle" id="format-toggle" aria-pressed="false" title="Add phosphor to the screen.">FORMAT</button>
+      <button type="button" class="menu-item" data-menu="blogs" title="Notes from the boot sector.">Blogs</button>
+      <button type="button" class="menu-item menu-help" data-menu="help" title="Need a command? Ask for help.">help</button>
     </div>
 
     <main id="portfolio-view" aria-label="Portfolio">

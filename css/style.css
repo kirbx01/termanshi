@@ -50,6 +50,10 @@ html, body {
   overflow: hidden;
 }
 
+#screen.boot-pending {
+  visibility: hidden;
+}
+
 #screen::before {
   content: "";
   position: absolute;
@@ -168,7 +172,7 @@ html, body {
 }
 
 #portfolio-content {
-  width: min(1120px, 100%);
+  width: min(1440px, 100%);
   margin: 0 auto;
   padding: clamp(24px, 5vw, 64px) clamp(18px, 5vw, 64px) 72px;
 }
@@ -265,10 +269,28 @@ html, body {
   margin-top: 4px;
 }
 
+.about-heading-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.resume-link {
+  flex: 0 0 auto;
+  margin-top: 4px;
+}
+
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
+}
+
+@media (max-width: 1050px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .project-card {
@@ -572,6 +594,12 @@ html.crt-format #portfolio-view :where(h1, h2, p, a, span, pre, li, button) {
 
   .project-grid {
     grid-template-columns: 1fr;
+  }
+
+  .about-heading-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .project-card {
