@@ -42,7 +42,7 @@ const PortfolioUI = (() => {
       description: (node.content || "").trim(),
       repository: node.url,
       technologies: projectTech[name] || [],
-      status: "Not specified",
+      status: "Completed",
       artifacts: artifacts[name] || [],
     }))
     : [];
