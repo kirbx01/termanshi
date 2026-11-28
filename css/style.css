@@ -291,6 +291,10 @@ html, body {
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .artwork-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .project-card {
@@ -372,6 +376,29 @@ html, body {
 
 .text-link:hover {
   color: #fff1cc;
+}
+
+.about-heading-row .resume-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 2px solid #000;
+  border-bottom-width: 4px;
+  padding: 8px 14px;
+  background: #0a0a0a;
+  color: #ffaa00;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.48);
+}
+
+.about-heading-row .resume-link:hover,
+.about-heading-row .resume-link:focus-visible {
+  background: #171107;
+  color: #fff1cc;
+  outline: 2px solid #000;
+  outline-offset: 3px;
 }
 
 .open-source-preview,
@@ -594,6 +621,14 @@ html.crt-format #portfolio-view :where(h1, h2, p, a, span, pre, li, button) {
 
   .project-grid {
     grid-template-columns: 1fr;
+  }
+
+  .artwork-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .artwork-carousel .artwork-card {
+    flex-basis: 190px;
   }
 
   .about-heading-row {
@@ -826,6 +861,19 @@ html.crt-format #portfolio-view :where(h1, h2, p, a, span, pre, li, button) {
     animation: none;
   }
 
+  .artwork-carousel {
+    overflow-x: auto;
+  }
+
+  .artwork-carousel-track {
+    animation: none;
+    transform: none;
+  }
+
+  .artwork-carousel-group[aria-hidden="true"] {
+    display: none;
+  }
+
   .project-card {
     transition: none;
   }
@@ -977,6 +1025,104 @@ html.crt-format #portfolio-view :where(h1, h2, p, a, span, pre, li, button) {
   background: #0a0a0a;
   box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.48);
   transform: translate(-2px, -2px);
+}
+
+.artwork-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.artwork-carousel {
+  overflow: hidden;
+  width: 100%;
+  padding: 4px 4px 12px;
+}
+
+.artwork-carousel-track {
+  display: flex;
+  width: max-content;
+  animation: artwork-loop 52s linear infinite;
+}
+
+.artwork-carousel-group {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 18px;
+  padding-right: 18px;
+}
+
+.artwork-carousel .artwork-card {
+  flex: 0 0 240px;
+}
+
+.artwork-carousel:hover .artwork-carousel-track,
+.artwork-carousel:focus-within .artwork-carousel-track {
+  animation-play-state: paused;
+}
+
+@keyframes artwork-loop {
+  to { transform: translateX(-50%); }
+}
+
+.artwork-card {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 3px solid #000;
+  background: #0a0a0a;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.48);
+  transition: transform 120ms ease;
+}
+
+.artwork-card:hover,
+.artwork-card:focus-within {
+  box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.48);
+  transform: translate(-2px, -2px);
+}
+
+.artwork-image-link {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #111;
+  cursor: zoom-in;
+}
+
+.artwork-image-link:focus-visible {
+  outline: 2px solid #ffaa00;
+  outline-offset: -4px;
+}
+
+.artwork-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.artwork-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  border-top: 3px solid #000;
+  padding: 8px 10px;
+  background: #ffaa00;
+  color: #000;
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.artwork-label {
+  overflow-wrap: anywhere;
+}
+
+.artwork-kind {
+  flex: 0 0 auto;
+  font-size: 0.62rem;
 }
 
 .project-open {
@@ -1164,6 +1310,10 @@ html.crt-format #portfolio-view :where(h1, h2, p, a, span, pre, li, button) {
     padding: 24px 16px 48px;
   }
 
+  .artwork-carousel .artwork-card {
+    flex-basis: 190px;
+  }
+
   .project-grid {
     grid-template-columns: 1fr;
   }
@@ -1189,6 +1339,21 @@ html.crt-format #portfolio-view :where(h1, h2, p, a, span, pre, li, button) {
   .artifact-image {
     min-height: 220px;
     max-height: 56vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .artwork-carousel {
+    overflow-x: auto;
+  }
+
+  .artwork-carousel-track {
+    animation: none;
+    transform: none;
+  }
+
+  .artwork-carousel-group[aria-hidden="true"] {
+    display: none;
   }
 }
 

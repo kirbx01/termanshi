@@ -20,6 +20,22 @@ const PortfolioUI = (() => {
       { src: "images/nano.png", label: "Terminal editor" },
     ],
   };
+  const artworks = [
+    { src: "images/artworksbyme/CID_funartposter.png", label: "CID fan art", kind: "ARTWORK" },
+    { src: "images/artworksbyme/angrypup.png", label: "Angry pup", kind: "ARTWORK" },
+    { src: "images/artworksbyme/blockart_unfinished_Anatomylesson.png", label: "Anatomy lesson", kind: "ARTWORK" },
+    { src: "images/artworksbyme/eminem_potrait_lineart.png", label: "Eminem portrait", kind: "ARTWORK" },
+    { src: "images/artworksbyme/final_preview.png", label: "Final preview", kind: "ARTWORK" },
+    { src: "images/artworksbyme/foofighters_jjba.png", label: "Foo Fighters / JoJo", kind: "ARTWORK" },
+    { src: "images/artworksbyme/invincible.png", label: "Invincible", kind: "ARTWORK" },
+    { src: "images/artworksbyme/randoms_drafts/anatomy_perspective_learning.png", label: "Anatomy perspective", kind: "DRAFT" },
+    { src: "images/artworksbyme/randoms_drafts/canvas_practice1png.png", label: "Canvas practice", kind: "DRAFT" },
+    { src: "images/artworksbyme/randoms_drafts/fatdog_random.png", label: "Fat dog", kind: "DRAFT" },
+    { src: "images/artworksbyme/randoms_drafts/gatto1.png", label: "Gatto", kind: "DRAFT" },
+    { src: "images/artworksbyme/randoms_drafts/lineart_duck.png", label: "Duck line art", kind: "DRAFT" },
+    { src: "images/artworksbyme/randoms_drafts/rabbit_lineartillustration.png", label: "Rabbit line art", kind: "DRAFT" },
+    { src: "images/artworksbyme/randoms_drafts/randomss_unabletoretractsomeoriginalduetooschange.png", label: "Untitled study", kind: "DRAFT" },
+  ];
   const projects = projectNode && projectNode.type === "dir"
     ? Object.entries(projectNode.children).map(([name, node]) => ({
       name,
@@ -176,6 +192,48 @@ const PortfolioUI = (() => {
     return grid;
   }
 
+  function artworkCard(artwork, eager = false) {
+    const card = element("figure", "artwork-card content-window");
+    const link = element("a", "artwork-image-link");
+    link.href = artwork.src;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.title = `Open ${artwork.label} at full size`;
+    link.setAttribute("aria-label", `Open ${artwork.label} at full size`);
+    const image = element("img", "artwork-image");
+    image.src = artwork.src;
+    image.alt = artwork.label;
+    image.loading = eager ? "eager" : "lazy";
+    image.decoding = "async";
+    link.append(image);
+    const caption = element("figcaption", "artwork-caption");
+    caption.append(element("span", "artwork-label", artwork.label));
+    caption.append(element("span", "artwork-kind", artwork.kind));
+    card.append(link, caption);
+    return card;
+  }
+
+  function artworkGrid() {
+    const grid = element("div", "artwork-grid");
+    artworks.forEach((artwork) => grid.append(artworkCard(artwork)));
+    return grid;
+  }
+
+  function artworkCarousel() {
+    const viewport = element("div", "artwork-carousel");
+    viewport.setAttribute("role", "region");
+    viewport.setAttribute("aria-label", "Featured artwork");
+    const track = element("div", "artwork-carousel-track");
+    const firstGroup = element("div", "artwork-carousel-group");
+    artworks.forEach((artwork) => firstGroup.append(artworkCard(artwork, true)));
+    const secondGroup = firstGroup.cloneNode(true);
+    secondGroup.setAttribute("aria-hidden", "true");
+    secondGroup.inert = true;
+    track.append(firstGroup, secondGroup);
+    viewport.append(track);
+    return viewport;
+  }
+
   function sectionHeader(kicker, title, description) {
     const header = element("header", "section-heading");
     header.append(element("p", "section-kicker", kicker), element("h1", "", title));
@@ -205,12 +263,16 @@ const PortfolioUI = (() => {
     welcome.append(intro);
     section.append(welcome);
 
+    const artworkSection = element("section", "content-block artwork-section");
+    artworkSection.append(sectionHeader("01 / VISUAL", "Artworks", "Selected pieces and sketchbook drafts."), artworkCarousel());
+    section.append(artworkSection);
+
     const projectsSection = element("section", "content-block");
-    projectsSection.append(sectionHeader("01 / BUILT", "Projects", "A few things from the home directory."), projectGrid());
+    projectsSection.append(sectionHeader("02 / BUILT", "Projects", "A few things from the home directory."), projectGrid());
     section.append(projectsSection);
 
     const openSource = element("section", "content-block open-source-preview");
-    openSource.append(sectionHeader("02 / SHARED", "Open Source Contributions", ""));
+    openSource.append(sectionHeader("03 / SHARED", "Open Source Contributions", ""));
     const contributionsLink = element("a", "inline-command", `Open contribution timeline (${contributions.length})`);
     contributionsLink.href = "#open-source";
     contributionsLink.dataset.view = "open-source";
@@ -223,7 +285,7 @@ const PortfolioUI = (() => {
     const section = element("section", "portfolio-section");
     const headingRow = element("div", "about-heading-row");
     headingRow.append(sectionHeader("PROFILE / 01", "About", "A little context from the portfolio filesystem."));
-    const resume = externalLink("Download resume ↓", "js/assets/finalbigcv.pdf", "text-link resume-link");
+    const resume = externalLink("Download resume >", "js/assets/finalbigcv.pdf", "text-link resume-link");
     resume.setAttribute("aria-label", "Download resume PDF");
     resume.setAttribute("download", "finalbigcv.pdf");
     resume.target = "_self";
@@ -269,6 +331,14 @@ const PortfolioUI = (() => {
   function renderProjects() {
     const section = element("section", "portfolio-section projects-section");
     section.append(sectionHeader("INDEX / 01", "Projects", "Open a project to inspect its notes and available artifacts."), projectGrid());
+    return section;
+  }
+
+  function renderArtworks() {
+    const section = element("section", "portfolio-section artwork-page");
+    const gallery = element("section", "content-block artwork-section");
+    gallery.append(sectionHeader("02 / VISUAL", "Artworks", "Selected pieces and sketchbook drafts."), artworkGrid());
+    section.append(gallery);
     return section;
   }
 
@@ -412,6 +482,7 @@ const PortfolioUI = (() => {
     } else {
       const section = view === "about" ? renderAbout()
         : view === "projects" ? renderProjects()
+          : view === "artworks" ? renderArtworks()
           : view === "open-source" ? renderOpenSource()
             : view.startsWith("project:") ? renderDetail(view.slice(8))
               : renderHome();
