@@ -244,7 +244,7 @@ const PortfolioUI = (() => {
       const contactText = element("pre", "about-copy");
       appendLinkedText(contactText, contact.content.trim());
       contactBody.append(contactText);
-      const resume = externalLink("Resume PDF ↗", "js/assets/resume109.pdf", "text-link resume-link");
+      const resume = externalLink("Resume PDF ↗", "js/assets/finalbigcv.pdf", "text-link resume-link");
       resume.setAttribute("aria-label", "Open resume PDF in a new tab");
       contactBody.append(resume);
       contactWindow.append(contactBody);

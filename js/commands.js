@@ -674,8 +674,8 @@ const Shell = (() => {
     return new Promise((resolve, reject) => {
       try {
         const a = document.createElement("a");
-        a.href = "./js/assets/resume109.pdf";
-        a.download = "resume109.pdf";
+        a.href = "./js/assets/finalbigcv.pdf";
+        a.download = "finalbigcv.pdf";
         a.style.display = "none";
         document.body.appendChild(a);
         a.click();
