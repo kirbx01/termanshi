@@ -1153,6 +1153,18 @@ html.crt-format #portfolio-view :where(h1, h2, p, a, span, pre, li, button) {
   align-content: start;
 }
 
+.project-card .project-index,
+.project-card .tech-tag,
+.project-card-footer .repo-link {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.project-card .project-summary {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
 .project-index,
 .project-status {
   color: #ffaa00;
@@ -1187,6 +1199,7 @@ html.crt-format #portfolio-view :where(h1, h2, p, a, span, pre, li, button) {
 }
 
 .project-card-footer {
+  justify-content: flex-start;
   margin-top: auto;
   border-top: 1px solid rgba(255, 170, 0, 0.5);
   padding-top: 12px;
