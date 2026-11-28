@@ -343,9 +343,9 @@ html, body {
 .project-summary {
   flex: 1;
   color: rgba(242, 242, 242, 0.72);
-  font-size: 0.86rem;
+  font-size: 1.05rem;
   line-height: 1.65;
-  white-space: pre-line;
+  letter-spacing: 0.08em;
 }
 
 .tech-list {
@@ -420,7 +420,7 @@ html, body {
   overflow-wrap: anywhere;
   color: rgba(242, 242, 242, 0.82);
   font-family: var(--term-mono);
-  font-size: 0.9rem;
+  font-size: 1.05rem;
   line-height: 1.85;
   white-space: pre-wrap;
 }
@@ -708,7 +708,7 @@ html.crt-format #portfolio-view :where(h1, h2, p, a, span, pre, li, button) {
 
 .contribution-card .window-titlebar {
   overflow-wrap: anywhere;
-  font-size: 0.78rem;
+  font-size: 0.95rem;
 }
 
 .contribution-card .window-body {
@@ -725,7 +725,7 @@ html.crt-format #portfolio-view :where(h1, h2, p, a, span, pre, li, button) {
   border-bottom: 1px solid rgba(255, 170, 0, 0.5);
   padding-bottom: 8px;
   color: rgba(255, 170, 0, 0.8);
-  font-size: 0.74rem;
+  font-size: 0.9rem;
 }
 
 .contribution-status {
@@ -756,7 +756,7 @@ html.crt-format #portfolio-view :where(h1, h2, p, a, span, pre, li, button) {
 .contribution-title {
   margin: 0;
   font-family: var(--term-header);
-  font-size: 1.22rem;
+  font-size: 1.5rem;
   font-weight: 400;
   line-height: 1.35;
 }
@@ -784,7 +784,7 @@ html.crt-format #portfolio-view :where(h1, h2, p, a, span, pre, li, button) {
   border-top: 1px solid rgba(255, 170, 0, 0.4);
   padding-top: 8px;
   color: #ffaa00;
-  font-size: 0.78rem;
+  font-size: 0.95rem;
 }
 
 .contribution-details summary {
@@ -852,7 +852,7 @@ html.crt-format #portfolio-view :where(h1, h2, p, a, span, pre, li, button) {
   }
 
   .contribution-title {
-    font-size: 1.05rem;
+    font-size: 1.2rem;
   }
 }
 
@@ -905,11 +905,13 @@ html.crt-format #portfolio-view :where(h1, h2, p, a, span, pre, li, button) {
 .section-heading h1,
 .section-heading h2 {
   color: #000;
-  font-size: 1.8rem;
+  font-size: 2rem;
 }
 
 .section-description {
   color: rgba(0, 0, 0, 0.72);
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 .content-window {
@@ -932,7 +934,7 @@ html.crt-format #portfolio-view :where(h1, h2, p, a, span, pre, li, button) {
   background: #ffaa00;
   color: #000;
   font-family: var(--term-mono);
-  font-size: 0.88rem;
+  font-size: 0.98rem;
   font-weight: 700;
   letter-spacing: 0.3em;
   line-height: 1.4;
@@ -969,7 +971,7 @@ html.crt-format #portfolio-view :where(h1, h2, p, a, span, pre, li, button) {
 .format-prompt {
   margin: 0;
   color: #ffaa00;
-  font-size: 0.9rem;
+  font-size: 1rem;
   line-height: 1.7;
 }
 
@@ -1134,9 +1136,9 @@ html.crt-format #portfolio-view :where(h1, h2, p, a, span, pre, li, button) {
   background: #ffaa00;
   color: #000;
   font-family: var(--term-mono);
-  font-size: 0.88rem;
+  font-size: 1.1rem;
   font-weight: 700;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.08em;
   text-align: center;
   text-transform: uppercase;
 }
@@ -1164,6 +1166,13 @@ html.crt-format #portfolio-view :where(h1, h2, p, a, span, pre, li, button) {
   color: #ffaa00;
 }
 
+.project-summary,
+.project-description,
+.empty-state {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
 .tech-list {
   gap: 7px 12px;
 }
@@ -1174,6 +1183,7 @@ html.crt-format #portfolio-view :where(h1, h2, p, a, span, pre, li, button) {
   border-radius: 0;
   padding: 3px 1px;
   color: #ffaa00;
+  font-size: 0.85rem;
 }
 
 .project-card-footer {
@@ -1184,6 +1194,19 @@ html.crt-format #portfolio-view :where(h1, h2, p, a, span, pre, li, button) {
 
 .text-link {
   color: #ffaa00;
+  font-size: 0.95rem;
+}
+
+.contribution-repository,
+.contribution-summary,
+.contribution-related,
+.contribution-details p {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.contribution-details summary {
+  font-size: 1rem;
 }
 
 .text-link:hover {

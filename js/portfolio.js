@@ -42,7 +42,6 @@ const PortfolioUI = (() => {
       description: (node.content || "").trim(),
       repository: node.url,
       technologies: projectTech[name] || [],
-      status: "Completed",
       artifacts: artifacts[name] || [],
     }))
     : [];
@@ -177,7 +176,6 @@ const PortfolioUI = (() => {
     body.append(element("p", "project-summary", project.description || "No description provided."));
     addTechList(body, project.technologies);
     const footer = element("div", "project-card-footer");
-    footer.append(element("span", "project-status", `STATUS / ${project.status}`));
     const repo = externalLink("Repository ↗", project.repository, "text-link repo-link");
     if (repo) footer.append(repo);
     body.append(footer);
@@ -401,7 +399,6 @@ const PortfolioUI = (() => {
     detailBody.append(sectionHeader("DETAIL VIEW", project.name, project.description));
 
     const facts = element("div", "detail-facts");
-    facts.append(element("span", "project-status", `STATUS / ${project.status}`));
     addTechList(facts, project.technologies);
     const repo = externalLink("Open repository ↗", project.repository, "text-link repo-link");
     if (repo) facts.append(repo);
